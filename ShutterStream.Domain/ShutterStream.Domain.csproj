@@ -8,8 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Hangfire.Core" Version="1.8.25" />
-    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.14" />
-    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100">
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.15" />
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -24,7 +24,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="11.0.1" />
     <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
-    <PackageReference Include="MetadataExtractor" Version="2.9.3" />
+    <PackageReference Include="MetadataExtractor" Version="2.10.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
     <PackageReference Include="Serilog" Version="4.4.2" />
