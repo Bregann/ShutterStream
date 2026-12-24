@@ -1,0 +1,12 @@
+[
+  "admin/AdminPhotoGrid.tsx",
+  "admin/AiCaptionsCard.tsx",
+  "admin/AlbumDetailsCard.tsx",
+  "navigation/ClientLayout.tsx",
+  "navigation/Navigation.tsx",
+  "pages/AdminAlbumComponent.tsx",
+  "pages/AlbumComponent.tsx",
+  "pages/PhotoComponent.tsx",
+  "photos/FullScreenPhotoViewer.tsx",
+  "photos/JustifiedPhotoGrid.tsx"
+]

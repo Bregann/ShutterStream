@@ -1,6 +1,6 @@
 'use client'
 
-import { ActionIcon, Badge, Card, Divider, Group, Image, Switch, Table, Text, ThemeIcon, Title, Tooltip } from '@mantine/core'
+import { ActionIcon, Badge, Card, Divider, Group, Image, Switch, Table, Text, ThemeIcon, Title, Tooltip, VisuallyHidden } from '@mantine/core'
 import { IconAlbum, IconCheck, IconExternalLink, IconPhoto, IconSettings, IconX } from '@tabler/icons-react'
 import { useQueryClient } from '@tanstack/react-query'
 import Link from 'next/link'
@@ -40,7 +40,7 @@ export default function AdminAlbumsTable({ albums }: AdminAlbumsTableProps) {
         <ThemeIcon size="lg" radius="md" variant="light" color="blue">
           <IconAlbum size="1.2rem" />
         </ThemeIcon>
-        <Title order={3} size="h4">Albums</Title>
+        <Title order={2} size="h4">Albums</Title>
       </Group>
 
       <Divider mb="md" />
@@ -54,7 +54,7 @@ export default function AdminAlbumsTable({ albums }: AdminAlbumsTableProps) {
           <Table verticalSpacing="sm" highlightOnHover>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th style={{ width: 90 }} />
+                <Table.Th style={{ width: 90 }}><VisuallyHidden>Cover</VisuallyHidden></Table.Th>
                 <Table.Th>Album</Table.Th>
                 <Table.Th>Photos</Table.Th>
                 <Table.Th>Views</Table.Th>
@@ -111,12 +111,12 @@ export default function AdminAlbumsTable({ albums }: AdminAlbumsTableProps) {
                   <Table.Td>
                     <Group gap="xs" wrap="nowrap">
                       <Tooltip label="Manage">
-                        <ActionIcon component={Link} href={`/admin/albums/${album.albumId}`} variant="subtle" size="sm">
+                        <ActionIcon component={Link} href={`/admin/albums/${album.albumId}`} variant="subtle" size="sm" aria-label={`Manage ${album.title}`}>
                           <IconSettings size="1rem" />
                         </ActionIcon>
                       </Tooltip>
                       <Tooltip label="View album">
-                        <ActionIcon component={Link} href={`/album/${album.albumId}`} variant="subtle" color="gray" size="sm">
+                        <ActionIcon component={Link} href={`/album/${album.albumId}`} variant="subtle" color="gray" size="sm" aria-label={`View ${album.title}`}>
                           <IconExternalLink size="1rem" />
                         </ActionIcon>
                       </Tooltip>

@@ -42,7 +42,7 @@ export default function AiCaptionsCard({ album, awaitingStart, onQueued }: AiCap
         <ThemeIcon size="lg" radius="md" variant="light" color="violet">
           <IconSparkles size="1.2rem" />
         </ThemeIcon>
-        <Title order={3} size="h4">AI captions</Title>
+        <Title order={2} size="h4">AI captions</Title>
       </Group>
       <Divider mb="md" />
 

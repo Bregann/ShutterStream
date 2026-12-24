@@ -9,7 +9,7 @@ import type { GetAlbumsDto } from '@/interfaces/api/albums/GetAlbumsDto'
 import AlbumCard from '@/components/albums/AlbumCard'
 
 export default function HomeComponent() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: [QueryKeys.Albums],
     queryFn: async () => await doQueryGet<GetAlbumsDto>('/api/Albums/GetAlbums')
   })
@@ -20,6 +20,15 @@ export default function HomeComponent() {
     return (
       <Center h={400}>
         <Loader size="lg" />
+      </Center>
+    )
+  }
+
+  // Without this a failed request would look like there are no albums at all
+  if (isError) {
+    return (
+      <Center h={400}>
+        <Text c="dimmed">The albums could not be loaded.</Text>
       </Center>
     )
   }

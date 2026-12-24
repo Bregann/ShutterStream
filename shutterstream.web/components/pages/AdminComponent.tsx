@@ -16,7 +16,7 @@ export default function AdminComponent() {
   const [searchQuery, setSearchQuery] = useState('')
   const [visibilityFilter, setVisibilityFilter] = useState<VisibilityFilter>('all')
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: [QueryKeys.AdminAlbums],
     queryFn: async () => await doQueryGet<GetAdminAlbumsDto>('/api/Admin/GetAdminAlbums')
   })
@@ -41,6 +41,15 @@ export default function AdminComponent() {
     )
   }
 
+  // Without this a failed request would look like there are no albums at all
+  if (isError) {
+    return (
+      <Center h={400}>
+        <Text c="dimmed">The albums could not be loaded.</Text>
+      </Center>
+    )
+  }
+
   return (
     <Container size="xl" px={{ base: 'xs', sm: 'md' }}>
       <Stack gap="xl">
@@ -58,6 +67,7 @@ export default function AdminComponent() {
         <Group justify="space-between" wrap="wrap" gap="md">
           <TextInput
             placeholder="Search albums..."
+            aria-label="Search albums"
             leftSection={<IconSearch size="1rem" />}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.currentTarget.value)}
