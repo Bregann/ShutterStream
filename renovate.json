@@ -36,13 +36,6 @@
       "automerge": true
     },
     {
-      "description": "Major updates get their own PR and always wait for review",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false
-    },
-    {
       "description": ".NET major versions (SDK images, Microsoft.* packages) need manual review",
       "matchPackageNames": [
         "mcr.microsoft.com/dotnet/**",
@@ -57,14 +50,13 @@
       "automerge": false
     },
     {
-      "description": "Next.js minor releases can change behaviour, so review them",
+      "description": "Next.js majors get their own PR and wait for review (minors go in the auto-merged non-major group)",
       "matchPackageNames": [
         "next",
         "eslint-config-next",
         "@next/**"
       ],
       "matchUpdateTypes": [
-        "minor",
         "major"
       ],
       "groupName": "Next.js",
@@ -112,6 +104,13 @@
       "prBodyNotes": [
         "EF Core is held on 10.x by a rule in renovate.json. Delete that rule in this PR and bump every Microsoft.EntityFrameworkCore* package (and dotnet-ef) to the same major, or the build will fail."
       ]
+    },
+    {
+      "description": "Major updates get their own PR and always wait for review. Kept last so no group rule above can auto-merge a major",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     }
   ],
   "lockFileMaintenance": {
