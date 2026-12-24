@@ -44,7 +44,7 @@ export default function AlbumDetailsCard({ album }: AlbumDetailsCardProps) {
 
   return (
     <Card withBorder p="lg" radius="md" shadow="sm">
-      <Title order={3} size="h4" mb="md">Details</Title>
+      <Title order={2} size="h4" mb="md">Details</Title>
       <Divider mb="md" />
 
       <Stack gap="md">

@@ -1,6 +1,7 @@
 import js from '@eslint/js'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
+import storybook from 'eslint-plugin-storybook'
 
 const eslintConfig = [
   {
@@ -11,6 +12,7 @@ const eslintConfig = [
       'build',
       'next-env.d.ts',
       'eslint.config.mjs',
+      'storybook-static',
     ],
   },
   js.configs.recommended,
@@ -72,7 +74,9 @@ const eslintConfig = [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/strict-boolean-expressions': 'off',
     }
-  }
+  },
+  // Stories follow Storybook's own rules (named exports, no bare renderer imports and so on)
+  ...storybook.configs['flat/recommended'],
 ]
 
 export default eslintConfig

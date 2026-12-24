@@ -90,7 +90,7 @@ export default function LibraryStatusCard() {
           <ThemeIcon size="lg" radius="md" variant="light" color="blue">
             <IconFolder size="1.2rem" />
           </ThemeIcon>
-          <Title order={3} size="h4">Photo library</Title>
+          <Title order={2} size="h4">Photo library</Title>
         </Group>
         <Button
           leftSection={<IconRefresh size="1rem" />}
@@ -129,6 +129,7 @@ export default function LibraryStatusCard() {
                 : 'Scanning folders…'}
             </Text>
             <Progress
+              aria-label="Scan progress"
               value={status.scanTotal > 0 ? (status.scanProcessed / status.scanTotal) * 100 : 100}
               animated
               striped

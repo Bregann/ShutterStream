@@ -59,7 +59,7 @@ export default function AdminPhotoGrid({ album }: AdminPhotoGridProps) {
   return (
     <Card withBorder p="lg" radius="md" shadow="sm">
       <Group justify="space-between" mb="md">
-        <Title order={3} size="h4">Photos</Title>
+        <Title order={2} size="h4">Photos</Title>
         <Text size="sm" c="dimmed">
           {album.photos.length - hiddenCount} visible{hiddenCount > 0 && `, ${hiddenCount} hidden`}
         </Text>
